@@ -5,7 +5,7 @@ export async function GET(): Promise<Response> {
       Disallow: /private
       Allow: /
   
-      Sitemap: https://watersindia.com/sitemap.xml
+      Sitemap: https://waters-india.vercel.app/sitemap.xml
     `;
   
     return new Response(robotsTxt, {

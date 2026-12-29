@@ -1,6 +1,6 @@
 // app/api/sitemap/route.ts
 export async function GET(): Promise<Response> {
-    const baseUrl = 'https://watersindia.com'; // Change this to your actual domain
+    const baseUrl = 'https://waters-india.vercel.app'; // Change this to your actual domain
   
     // Example static URLs
     const urls = [
