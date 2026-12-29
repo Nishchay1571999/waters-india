@@ -1,65 +1,124 @@
-// import { Main, Section, Container } from "@/components/craft";
-"use client"
-import { Container, Layout, Main, Section } from "@/components/craft";
-import Clients from "@/components/home-page/clients";
-import Footer from "@/components/home-page/Footer";
-import Hero from "@/components/home-page/landing";
-import Statement from "@/components/home-page/statement";
-import Head from "next/head";
+import Image from "next/image";
+import Link from "next/link";
+import ValvePicker from "@/components/site/ValvePicker";
+import { clients, photos, places, systems } from "@/lib/content";
+import { HELLO, SITE_URL } from "@/lib/site";
 
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Waters India",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.jpeg`,
+  contactPoint: { "@type": "ContactPoint", telephone: "+91-9740890400", contactType: "Customer Service" },
+};
+
+const gallery = [
+  { photo: photos.skyline, caption: "The valve of a rooftop softener", area: "a" },
+  { photo: photos.tall, caption: "Filter vessels and their control panel", area: "b" },
+  { photo: photos.cabin, caption: "A plant cabin under its own roof", area: "c" },
+  { photo: photos.pair, caption: "Two filters with multiport valves", area: "d" },
+  { photo: photos.poolHills, caption: "A clear pool below the hills", area: "e" },
+  { photo: photos.truck, caption: "Tanks loaded for the road", area: "f" },
+  { photo: photos.drinking, caption: "Drinking water at the tap", area: "g" },
+];
+
+/* Give every logo about the same area, whatever its shape. */
+const logoWidth = (w: number, h: number) => Math.round(Math.min(170, Math.sqrt(5600 * (w / h))));
 
 export default function Home() {
   return (
-    <div className="bg-white">
-      <Head>
-        <title>Water Treatment Solutions in Bangalore - Waters India</title>
-        <meta name="description" content="Waters India offers advanced water treatment solutions in Bangalore, specializing in STP, WTP, RO, and more." />
-        <meta name="keywords" content="water solutions, water purifier, industrial water, Water Treatment, Bangalore, STP, WTP, RO, Waters India" />
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
 
-        {/* Open Graph (for Facebook, LinkedIn, etc.) */}
-        <meta property="og:title" content="Waters India - Best Water Solutions" />
-        <meta property="og:description" content="Providing the best water solutions for homes and industries in India." />
-        <meta property="og:url" content="https://watersindia.com" />
-        <meta property="og:image" content="https://watersindia.com/pof11.jpeg" />
-        <meta property="og:type" content="website" />
+      <section className="hero field-blue">
+        <div className="wrap">
+          <h1 className="monument"><span>Waters</span> <span>India</span></h1>
+          <div className="hero-row">
+            <p>We design and install water treatment plants for homes, schools and factories in Bangalore and across Karnataka.</p>
+            <div className="actions">
+              <a className="btn" href={HELLO} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+              <a className="link" href="#find">Find your system</a>
+            </div>
+          </div>
+        </div>
+        <div className="hero-photos">
+          {[photos.trio, photos.greenShade, photos.red].map((p) => (
+            <div key={p.src}><Image src={p.src} alt={p.alt} fill priority sizes="34vw" /></div>
+          ))}
+        </div>
+      </section>
 
-        {/* Twitter Card (for Twitter) */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Waters India - Best Water Solutions" />
-        <meta name="twitter:description" content="Providing the best water solutions for homes and industries in India." />
-        <meta name="twitter:image" content="https://watersindia.com/twitter-image.jpg" />
+      <ValvePicker />
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Waters India",
-              url: "https://watersindia.com",
-              logo: "https://watersindia.com/logo.jpeg",
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: "+91-9740890400",
-                contactType: "Customer Service",
-              },
-            }),
-          }}
-        />
-      </Head>
+      <section className="systems" aria-labelledby="systems-title">
+        <div className="wrap">
+          <h2 id="systems-title" data-r>What we install</h2>
+          <div className="systems-grid">
+            {systems.map((g) => (
+              <div key={g.group} data-r>
+                <h3>{g.group}</h3>
+                <ul>
+                  {g.items.map((s) => (
+                    <li key={s.name}>
+                      <strong>{s.name}{s.short && ` (${s.short.replace(/[()]/g, "")})`}</strong>
+                      <span>{s.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <figure data-r>
+              <Image src={photos.greenNew.src} alt={photos.greenNew.alt} width={493} height={570} sizes="(max-width: 900px) 100vw, 25vw" />
+              <figcaption>Filter vessels on a new plinth</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
 
-      <Layout>
-        <Main className=" text-foreground bg-white">
-          <Section>
-            <Container>
-              <Hero />
-              <Statement />
-              <Clients />
-            </Container>
-          </Section>
-          <Footer />
-        </Main>
-      </Layout>
-    </div>
+      <section className="places field-green" aria-labelledby="places-title">
+        <div className="wrap">
+          <h2 id="places-title" data-r>Where we have worked</h2>
+          <ul>
+            {places.map((p) => (
+              <li key={p.place} data-r>
+                <h3>{p.place}</h3>
+                <div>
+                  {p.links.map((l) => <Link key={l.story} href={`/blog/${l.story}`}>{l.text}</Link>)}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="gallery wrap" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" data-r>From our sites</h2>
+        <div className="gallery-grid">
+          {gallery.map(({ photo, caption, area }) => (
+            <figure key={photo.src} style={{ gridArea: area }} data-r>
+              <div><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 900px) 100vw, 60vw" /></div>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="clients" aria-labelledby="clients-title">
+        <div className="wrap">
+          <div>
+            <h2 id="clients-title" data-r>Who we have worked for</h2>
+            <p data-r>Our clients also include ITC, Sobha and Axis Bank.</p>
+          </div>
+          <ul>
+            {clients.map((c) => (
+              <li key={c.file} data-r>
+                <Image src={`/clients/${c.file}.png`} alt={c.name} width={logoWidth(c.w, c.h)} height={Math.round((logoWidth(c.w, c.h) * c.h) / c.w)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
   );
 }

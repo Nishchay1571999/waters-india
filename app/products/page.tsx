@@ -1,40 +1,41 @@
-// pages/products.js
-import Hero from '@/components/home-page/landing';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { photos, systems } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Water treatment systems",
+  description: "The systems Waters India installs: WTP, RO, DM (EDI), sand filters, FFTR, STP, ETP, sludge processing, rainwater harvesting, biogas and solar.",
+};
+
+const pictures = [photos.pair, photos.plant, photos.truck];
 
 export default function Products() {
-    const products = [
-        { name: 'STP', description: 'Sewage Treatment Plant for effective waste management.' },
-        { name: 'WTP', description: 'Water Treatment Plant for clean and safe water.' },
-        { name: 'RO', description: 'Reverse Osmosis system for purifying water.' },
-        { name: 'SP', description: 'Sludge Processing solutions for waste management.' },
-        { name: 'FFTR', description: 'Fluoride and Iron Treatment Removal solutions.' },
-        { name: 'RWH', description: 'Rain Water Harvesting systems for sustainable water use.' },
-        { name: 'DM (EDI)', description: 'Demineralization systems with Electrodeionization technology.' },
-        { name: 'PSB', description: 'Pumping and Storage systems for efficient water management.' },
-        { name: 'BIOGAS', description: 'Biogas production systems for renewable energy.' },
-        { name: 'ETP', description: 'Effluent Treatment Plant for industrial wastewater management.' },
-    ];
-    return (
-        <div className="bg-white">
-
-            <Hero />
-            <div className="min-h-screen flex flex-col items-center justify-center  text-black p-6">
-                <h1 className="text-3xl font-bold mb-4">Our Products</h1>
-                <p className="mb-4">
-                    Explore our expertise in STP, WTP, RO, SP, FFTR, RWH, DM (EDI), PSB, BIOGAS, and ETP contract solutions.
-                </p>
-                <ul className="list-disc list-inside space-y-3">
-                    {products.map((product, index) => (
-                        <li key={index} className="hover:text-green-800 transition">
-                            <strong>{product.name}:</strong> {product.description}
-                        </li>
-                    ))}
-                </ul>
-                <Link href="/" className="mt-6 text-green-800 hover:underline">
-                    Back to Home
-                </Link>
-            </div>
+  return (
+    <main>
+      <section className="page-head field-blue">
+        <div className="wrap">
+          <h1>Water treatment systems</h1>
+          <p>Eleven kinds of plant, from a softener on a roof to effluent treatment for a factory. Each is designed for its site.</p>
         </div>
-    );
+      </section>
+      {systems.map((g, i) => (
+        <section className="group wrap" key={g.group}>
+          <div className="group-head">
+            <h2 data-r>{g.group}</h2>
+            <div className="group-photo" data-r><Image src={pictures[i].src} alt={pictures[i].alt} fill sizes="(max-width: 900px) 100vw, 40vw" /></div>
+          </div>
+          <ul>
+            {g.items.map((s) => (
+              <li key={s.name} data-r>
+                <h3>{s.name}{s.short && <span> {s.short}</span>}</h3>
+                <p>{s.text}</p>
+                {s.story && <Link className="link" href={`/blog/${s.story}`}>See a project</Link>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </main>
+  );
 }
